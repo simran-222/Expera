@@ -322,7 +322,6 @@ Expera/
 │   └── ...
 ├── .env.example
 ├── .gitignore
-├── BUILD_STATUS.md
 └── README.md
 ```
 
