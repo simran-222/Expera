@@ -225,7 +225,7 @@ Without an available Flagsmith connection, fresh live configuration inspections 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/simran-222/Expera.git
 cd Expera
 ```
 
