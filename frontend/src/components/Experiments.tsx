@@ -117,6 +117,31 @@ export default function Experiments() {
     }
   }
 
+  async function convertPlan() {
+    if (!generated || generated.lifecycle_state !== "VALID") return;
+
+    setLoading(true);
+    setError("");
+    setNotice("");
+
+    try {
+      const result = await post<{ plan: GeneratedPlan; already_converted: boolean }>(
+        `/api/plans/${generated.plan_id}/convert`,
+      );
+      setGenerated(result.plan);
+      setNotice(
+        result.already_converted
+          ? "Plan already converted. Existing contract retrieved."
+          : "Plan converted to an integrity contract successfully.",
+      );
+      await loadPlans();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to convert plan.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <section className="experiments-workspace">
       <div className="workspace-heading">
@@ -352,6 +377,21 @@ export default function Experiments() {
           <div className="disclaimer">
             Planning and structural validation only. Live configuration and
             instrumentation have not been verified.
+          </div>
+
+          <div className="form-actions">
+            <button
+              className="primary-button"
+              type="button"
+              onClick={convertPlan}
+              disabled={loading || generated.lifecycle_state !== "VALID"}
+            >
+              {generated.lifecycle_state === "CONVERTED"
+                ? "Contract created"
+                : generated.lifecycle_state === "VALID"
+                  ? loading ? "Converting..." : "Convert to contract"
+                  : "Conversion requires a VALID plan"}
+            </button>
           </div>
 
           <div className="blueprint-grid">
