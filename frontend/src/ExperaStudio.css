@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
 
 :root {
   --paper: #F7F3EE;
@@ -87,6 +87,7 @@
 .studio-eyebrow {
   font-family: 'DM Mono', monospace;
   font-size: 10px;
+  font-weight: 600;
   letter-spacing: 1.5px;
   color: var(--sage);
   margin-bottom: 24px;
@@ -419,19 +420,27 @@
 
 .studio-workspace {
   padding: 40px 8vw 80px;
+  position: relative;
 }
 
 .studio-back {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  padding: 8px 0;
+  position: absolute;
+  top: 40px;
+  right: 8vw;
+  border: 1px solid #e4ddd0;
+  background: #f3efe6;
+  color: var(--olive);
+  padding: 8px 16px;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 12px;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .studio-back:hover {
-  background: transparent;
+  background: #e8e3d8;
+  border-color: #d8d0c1;
   color: var(--olive);
   transform: none;
 }
@@ -443,6 +452,14 @@
   line-height: 1.08;
   margin: 25px 0 45px;
 }
+.studio-workspace:has(.proposals-page) .studio-workspace-title {
+  margin-bottom: 15px;
+}
+
+.studio-workspace:has(.reports-page) .studio-workspace-title {
+  margin-bottom: 15px;
+}
+
 
 .studio-coming-soon {
   max-width: 700px;

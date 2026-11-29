@@ -260,8 +260,8 @@ export default function Experiments() {
           }`}>
             Total allocation: {(form.control_allocation + form.treatment_allocation).toFixed(1)}%
             {Math.abs(form.control_allocation + form.treatment_allocation - 100) < 0.000001
-              ? " — Balanced"
-              : " — Must total 100%"}
+              ? " â€” Balanced"
+              : " â€” Must total 100%"}
           </div>
         </div>
 
@@ -444,7 +444,7 @@ export default function Experiments() {
                   <strong>{plan.plan_id}</strong>
                   <span>{plan.status ?? "Saved plan"}</span>
                 </div>
-                <span className="row-arrow">View ?</span>
+                <span className="row-arrow">View â†’</span>
               </button>
             ))}
           </div>

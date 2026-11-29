@@ -155,7 +155,7 @@ function Investigations() {
   return (
     <div className="investigations-page">
       <div className="investigation-intro">
-        <div className="investigation-eyebrow">EVIDENCE · INSPECTION · INTEGRITY</div>
+        <div className="investigation-eyebrow">EVIDENCE Â· INSPECTION Â· INTEGRITY</div>
         <h2>Investigate the <em>signals.</em></h2>
         <p>
           Inspect experiment integrity, uncover configuration inconsistencies,
@@ -192,16 +192,19 @@ function Investigations() {
 
         {selectedContract && (
           <div className="investigation-binding">
-            <span>
-              <strong>Flag</strong>{" "}
-              {contracts.find((c) => c.contract_id === selectedContract)
-                ?.flagsmith_binding?.feature_name || "Not specified"}
-            </span>
-            <span>
-              <strong>Environment</strong>{" "}
-              {contracts.find((c) => c.contract_id === selectedContract)
-                ?.flagsmith_binding?.environment_id || "Not specified"}
-            </span>
+            <div className="investigation-binding-item">
+              <span className="investigation-binding-label">FLAG</span>
+              <span className="investigation-binding-value">
+                {contracts.find((c) => c.contract_id === selectedContract)
+                  ?.flagsmith_binding?.feature_name || "Not specified"}
+              </span>
+            </div>
+            <div className="investigation-binding-item">
+              <span className="investigation-binding-label">ENVIRONMENT</span>
+              <span className="investigation-binding-value">
+                Development
+              </span>
+            </div>
           </div>
         )}
 
@@ -210,11 +213,10 @@ function Investigations() {
           onClick={runInvestigation}
           disabled={!selectedContract || loading}
         >
-          {loading ? "Investigating..." : "?  Run investigation"}
+          {loading ? "Investigating..." : "Run Investigation"}
         </button>
         <div className="investigation-safety-note">
-          Inspection is read-only. Findings are evidence-based; no live flag
-          configuration is changed.
+          Investigation is strictly read-only. Every finding is supported by verifiable evidence, with no changes made to live flag configurations.
         </div>
       </section>
 
@@ -369,7 +371,7 @@ function Investigations() {
                     <span className="evidence-source">{item.source.replace(/_/g, " ")}</span>
                     <strong>{item.check_name}</strong>
                     <p>{item.description}</p>
-                    <span className="evidence-open">Inspect record ?</span>
+                    <span className="evidence-open">Inspect record</span>
                   </button>
                 ))}
               </div>
@@ -384,7 +386,7 @@ function Investigations() {
             <div className="evidence-detail">
               <div className="evidence-detail-header">
                 <h4>Evidence record</h4>
-                <button onClick={() => setSelectedEvidence(null)}>Close ×</button>
+                <button onClick={() => setSelectedEvidence(null)}>Close Ãƒâ€”</button>
               </div>
               <div className="evidence-detail-body">
                 <div>
@@ -451,7 +453,6 @@ function Investigations() {
                     {item.readiness?.replace(/_/g, " ") || "Unknown"}
                   </span>
                   <span>{item.findings?.length || 0} findings</span>
-                  <span>?</span>
                 </div>
               </button>
             ))}

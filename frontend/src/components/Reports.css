@@ -1,13 +1,13 @@
 ﻿.reports-page {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 30px;
   color: #33372b;
   font-family: "DM Sans", sans-serif;
 }
 
 .reports-intro {
-  padding: 8px 0;
+  padding: 0;
 }
 
 .reports-eyebrow {

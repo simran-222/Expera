@@ -1,61 +1,12 @@
-﻿import "./ExperaStudio.css";
+import "./ExperaStudio.css";
 import Experiments from "./components/Experiments";
 import Investigations from "./components/Investigations";
 import Proposals from "./components/Proposals";
 import Reports from "./components/Reports";
 
-type Health = {
-  status: string;
-  service: string;
-  environment: string;
-  database: string;
-};
-
-type FlagsmithStatus = {
-  management: {
-    configured: boolean;
-    base_url?: string;
-    default_project_id: number | null;
-    default_environment_id: string | null;
-  };
-  edge: {
-    configured: boolean;
-    base_url?: string;
-  };
-};
-
-type SmokeReport = {
-  mode: string;
-  management: {
-    configured: boolean;
-    connected: boolean;
-    status?: string;
-    project_count: number | null;
-    selected_project: { id: number; name: string } | null;
-    environments: Array<{ id: string; name: string }>;
-    error?: string | null;
-  };
-  edge: {
-    configured: boolean;
-    connected: boolean;
-    status?: string;
-    flag_count: number | null;
-    error?: string | null;
-  };
-};
-
 type Props = {
   activeNav: string;
   setActiveNav: (value: string) => void;
-  health: Health | null;
-  healthError: string;
-  healthLoading: boolean;
-  fsStatus: FlagsmithStatus | null;
-  smokeReport: SmokeReport | null;
-  smokeLoading: boolean;
-  smokeError: string | null;
-  fetchHealthAndConfig: () => void;
-  runLiveSmokeTest: () => void;
 };
 
 const destinations = [
@@ -81,11 +32,7 @@ function DestinationIcon({ name }: { name: string }) {
   );
 }
 export default function StudioShell(props: Props) {
-  const {
-    activeNav, setActiveNav, health, healthError, healthLoading,
-    fsStatus, smokeReport, smokeLoading, smokeError,
-    fetchHealthAndConfig, runLiveSmokeTest
-  } = props;
+  const { activeNav, setActiveNav } = props;
 
   const selected = destinations.find(item => item.label === activeNav);
 
@@ -164,68 +111,17 @@ export default function StudioShell(props: Props) {
               ))}
             </div>
           </section>
-
-          <section className="studio-status">
-            <div className="studio-status-heading">
-              <div>
-                <span className="studio-eyebrow">BEHIND THE SCENES</span>
-                <h2>Everything ticking along?</h2>
-              </div>
-              <button className="studio-small-button" onClick={fetchHealthAndConfig} disabled={healthLoading}>
-                {healthLoading ? "Checking…" : "Refresh"}
-              </button>
-            </div>
-
-            <div className="studio-status-list">
-              <div className="studio-status-row">
-                <span>Backend</span>
-                <strong className={health?.status === "ok" ? "status-good" : ""}>
-                  {healthLoading ? "Checking…" : health?.status ?? "Unavailable"}
-                </strong>
-              </div>
-              <div className="studio-status-row">
-                <span>Database</span>
-                <strong>{health?.database ?? "—"}</strong>
-              </div>
-              <div className="studio-status-row">
-                <span>Flagsmith Management API</span>
-                <strong>{fsStatus?.management?.configured ? "Configured" : "Not configured"}</strong>
-              </div>
-              <div className="studio-status-row">
-                <span>Flagsmith Edge API</span>
-                <strong>{fsStatus?.edge?.configured ? "Configured" : "Not configured"}</strong>
-              </div>
-            </div>
-
-            {healthError && <p className="studio-error">{healthError}</p>}
-
-            <button className="studio-test-button" onClick={runLiveSmokeTest} disabled={smokeLoading}>
-              {smokeLoading ? "Testing connection…" : "Test Flagsmith connection"}
-            </button>
-
-            {smokeError && <p className="studio-error">{smokeError}</p>}
-
-            {smokeReport && (
-              <div className="studio-smoke">
-                <span>CONNECTION TEST · {smokeReport.mode}</span>
-                <p>Management API: {smokeReport.management.connected ? "Connected" : "Not connected"}</p>
-                <p>Edge API: {smokeReport.edge.connected ? "Connected" : "Not connected"}</p>
-                {smokeReport.management.error && <p>{smokeReport.management.error}</p>}
-                {smokeReport.edge.error && <p>{smokeReport.edge.error}</p>}
-              </div>
-            )}
-          </section>
         </>
       ) : activeNav === "Experiments" ? (
         <section className="studio-workspace">
-          <button className="studio-back" onClick={() => setActiveNav("Overview")}>? Back to home</button>
+          <button className="studio-back" onClick={() => setActiveNav("Overview")}>Back to home</button>
           <div className="studio-eyebrow">01 — EXPERIMENT DESIGN</div>
           <h1 className="studio-workspace-title">A good question<br /><em>is a great start.</em></h1>
           <Experiments />
         </section>
       ) : activeNav === "Investigations" ? (
         <section className="studio-workspace">
-          <button className="studio-back" onClick={() => setActiveNav("Overview")}>? Back to home</button>
+          <button className="studio-back" onClick={() => setActiveNav("Overview")}>Back to home</button>
           <div className="studio-eyebrow">02 — EXPERIMENT INTEGRITY</div>
           <h1 className="studio-workspace-title">Follow the evidence<br /><em>find the signals.</em></h1>
           <Investigations />
@@ -245,7 +141,7 @@ export default function StudioShell(props: Props) {
           <Reports />
         </section>) : (
         <section className="studio-workspace">
-          <button className="studio-back" onClick={() => setActiveNav("Overview")}>? Back to home</button>
+          <button className="studio-back" onClick={() => setActiveNav("Overview")}>Back to home</button>
           <div className="studio-eyebrow">{selected?.number} — YOUR WORKSPACE</div>
           <h1 className="studio-workspace-title">{selected?.label}<br /><em>{selected?.caption}.</em></h1>
           <div className="studio-coming-soon">

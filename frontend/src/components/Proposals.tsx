@@ -270,10 +270,6 @@ export default function Proposals() {
   return (
     <main className="proposals-page">
       <header className="proposals-intro">
-        <div className="proposals-eyebrow">03 / HUMAN REVIEW</div>
-        <h1>
-          Decide what <em>to improve.</em>
-        </h1>
         <p>
           Review evidence-backed corrective proposals, understand their risks,
           and make deliberate decisions. Nothing is changed automatically.

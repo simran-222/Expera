@@ -249,10 +249,6 @@ export default function Reports() {
   return (
     <main className="reports-page">
       <header className="reports-intro">
-        <div className="reports-eyebrow">04 / INTEGRITY REPORTS</div>
-        <h1>
-          What did we <em>learn?</em>
-        </h1>
         <p>
           A consolidated account of experiment integrity, investigation
           evidence, unresolved signals and corrective decisions.
@@ -426,7 +422,7 @@ export default function Reports() {
               <span>02</span>
               <div>
                 <h2>Integrity breakdown</h2>
-                <p>Findings grouped by severity.</p>
+                <p>Findings grouped by severity and verification status.</p>
               </div>
             </div>
 
@@ -587,7 +583,7 @@ export default function Reports() {
                 <h2>Corrective proposal overview</h2>
                 <p>
                   Human review records associated with this investigation.
-                  Proposed actions remain external to EXPERA.
+                  Corrective actions remain advisory; execution takes place externally after human approval.
                 </p>
               </div>
             </div>
