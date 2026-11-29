@@ -16,6 +16,9 @@ export async function initializeExperiment(identity: string) {
       environmentID,
       enableEvents: true,
       onError: (error) => console.error("Flagsmith error:", error),
+    }).catch((error) => {
+      initialization = null;
+      throw error;
     });
   }
 
@@ -23,7 +26,6 @@ export async function initializeExperiment(identity: string) {
   await flagsmith.identify(identity);
 
   const experiment = flagsmith.getExperimentFlag("checkout_redesign");
-
 
   return {
     enabled: experiment?.enabled ?? false,
@@ -38,5 +40,3 @@ export async function trackCheckoutCompleted(identity: string) {
 
   await flagsmith.flushEvents();
 }
-
-
