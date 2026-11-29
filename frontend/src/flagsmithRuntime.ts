@@ -24,7 +24,6 @@ export async function initializeExperiment(identity: string) {
 
   const experiment = flagsmith.getExperimentFlag("checkout_redesign");
 
-  flagsmith.trackExposureEvent("checkout_redesign", { identifier: identity });
 
   return {
     enabled: experiment?.enabled ?? false,
