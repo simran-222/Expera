@@ -1,31 +1,50 @@
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+const REQUEST_TIMEOUT_MS = 30_000;
 
 export async function api<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers: {
-      ...(options.body ? { "Content-Type": "application/json" } : {}),
-      ...options.headers,
-    },
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-  if (!response.ok) {
-    let message = `Request failed (${response.status})`;
+  try {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      signal: options.signal ?? controller.signal,
+      headers: {
+        ...(options.body ? { "Content-Type": "application/json" } : {}),
+        ...options.headers,
+      },
+    });
 
-    try {
-      const payload = await response.json();
-      message = typeof payload.detail === "string" ? payload.detail : message;
-    } catch {
-      // Keep the HTTP error as the fallback.
+    if (!response.ok) {
+      let message = `Request failed (${response.status})`;
+
+      try {
+        const payload = await response.json();
+        message = typeof payload.detail === "string" ? payload.detail : message;
+      } catch {
+        // Keep the HTTP error as the fallback.
+      }
+
+      throw new Error(message);
     }
 
-    throw new Error(message);
-  }
+    return await response.json() as T;
+  } catch (err) {
+    if (err instanceof Error && err.name === "AbortError") {
+      throw new Error("Request timed out. Please try again.");
+    }
 
-  return response.json() as Promise<T>;
+    if (err instanceof TypeError) {
+      throw new Error("Network error. Please check your connection and try again.");
+    }
+
+    throw err;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 export function post<T>(path: string, body?: unknown): Promise<T> {
