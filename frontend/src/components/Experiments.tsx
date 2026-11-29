@@ -1,4 +1,5 @@
 import "./Experiments.css";
+import RuntimeExperiment from "./RuntimeExperiment";
 import { useState } from "react";
 import { post, get } from "../api";
 import type { PlanSummary } from "../types";
@@ -490,8 +491,8 @@ export default function Experiments() {
           </div>
         )}
       </div>
+      <RuntimeExperiment />
     </section>
   );
 }
-
 
