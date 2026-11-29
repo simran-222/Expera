@@ -1,4 +1,4 @@
-﻿import "./WelcomePage.css";
+import "./WelcomePage.css";
 
 type Props = {
   onEnter: () => void;
@@ -37,7 +37,7 @@ export default function WelcomePage({ onEnter }: Props) {
             </h1>
 
             <p>
-              From idea to insight — a little more clarity,
+              From idea to insight � a little more clarity,
               a little more confidence.
             </p>
 
@@ -54,18 +54,16 @@ export default function WelcomePage({ onEnter }: Props) {
             <div className="welcome-symbol">
               <span className="symbol-top"><Sparkle size={18} /></span>
               <span className="symbol-center">E</span>
-              <span className="symbol-bottom">·</span>
+              <span className="symbol-bottom">�</span>
             </div>
 
             <div className="welcome-float float-one"><Sparkle size={17} /></div>
-            <div className="welcome-float float-two">↗</div>
+            <div className="welcome-float float-two">?</div>
             <div className="welcome-float float-three"><Sparkle size={14} /></div>
           </div>
         </section>
 
         <footer className="welcome-footer">
-          <span>PLAN · TEST · IMPROVE</span>
-          <span>MADE FOR EXPERIMENTS THAT MATTER</span>
         </footer>
       </div>
     </main>
